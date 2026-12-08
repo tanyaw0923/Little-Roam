@@ -55,3 +55,30 @@ async def recommendations(payload:RecommendationRequest):
     return RecommendationResponse(visit_date=payload.visit_date or datetime.now(ZoneInfo('America/Edmonton')).date(),
                                   city=payload.city,province=payload.province,mode=mode,
                                   count=len(results),recommendations=results,warnings=warnings)
+
+
+# Family website preview. Existing recommendation endpoint is unchanged.
+from pathlib import Path
+from fastapi import HTTPException
+from fastapi.responses import FileResponse
+from pydantic import ValidationError
+from .family_preview import FamilyPreviewRequest, to_recommendation_request, preview_response
+
+_ROOT = Path(__file__).resolve().parent.parent
+
+@app.get("/", include_in_schema=False)
+def homepage():
+    return FileResponse(_ROOT / "app" / "web" / "index.html", media_type="text/html")
+
+@app.get("/assets/homepage-reference.webp", include_in_schema=False)
+def homepage_art():
+    return FileResponse(_ROOT / "design" / "homepage-reference.webp", media_type="image/webp")
+
+@app.post("/api/v1/family-preview")
+async def family_preview(payload: FamilyPreviewRequest):
+    try:
+        request = to_recommendation_request(payload)
+    except ValidationError:
+        raise HTTPException(status_code=422, detail="Choose a valid Alberta postal code and a date within the next 15 days.")
+    results = await recommendations(request)
+    return preview_response(payload, results)
