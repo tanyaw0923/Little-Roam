@@ -80,6 +80,16 @@ details summary{cursor:pointer;text-align:center;font-size:15px;color:#123c60;fo
 @media(min-width:1051px){.hero .planner{margin:0 auto}.scenic-space{min-height:clamp(280px,25vw,420px)}}
 @media(max-width:1050px){.hero .planner{width:min(100%,960px);padding:26px}.planner .fields{gap:12px}.planner .field{font-size:16px}.planner .field input,.planner .field select{font-size:17px;padding:10px}}
 @media(max-width:700px){.hero .planner{padding:18px;max-width:100%}.planner h2{font-size:25px}.planner .field{font-size:15px}.planner textarea{font-size:16px;min-height:100px;padding:12px}.planner .fields{gap:12px}.planner .field input,.planner .field select{font-size:16px;min-height:48px;padding:8px}.planner .hint{font-size:13px}.planner details summary{font-size:15px}.planner .cta{font-size:18px;min-height:50px;padding:12px 22px;max-width:100%}}
+
+/* Reserve enough vertical scenery below the enlarged planner so the canoe
+   passengers remain visible. The artwork's highest head is about 64% down. */
+.hero{--scenic-min:clamp(300px,29vw,540px)}
+.hero .scenic-space{min-height:var(--scenic-min)}
+@media(min-width:1051px){
+  .hero{min-height:max(calc(100svh - 68px),54vw)}
+  .hero .scenic-space{min-height:var(--scenic-min)}
+}
+@media(max-width:700px){.hero{--scenic-min:280px}}
 </style>
 </head>
 <body>
@@ -139,5 +149,22 @@ $("apply-interests").addEventListener("click",()=>{$("more").open=true});
 function addText(parent,tag,value){const e=document.createElement(tag);e.textContent=value;parent.append(e);return e}
 function addLink(parent,label,url){if(!url)return;try{const u=new URL(url);if(!["https:","http:"].includes(u.protocol))return;const a=document.createElement("a");a.href=u.href;a.target="_blank";a.rel="noopener noreferrer";a.textContent=label;parent.append(a)}catch{}}
 $("planner").addEventListener("submit",async e=>{e.preventDefault();$("submit").disabled=true;$("results").hidden=false;$("cards").replaceChildren();$("warnings").hidden=true;$("status").textContent="Looking for family activities…";$("results").scrollIntoView({block:"start"});try{const payload={prompt:$("prompt").value,adults:Number($("adults").value),child_ages_months:[...$("ages").querySelectorAll("input")].map(e=>Number(e.value)),visit_date:$("date").value,max_drive_minutes:Number($("drive").value),budget_cad:Number($("budget").value),postal_code:$("postal").value.trim()||null,interests:interests()};const response=await fetch("/api/v1/family-preview",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});if(!response.ok){const body=await response.json().catch(()=>({}));throw new Error(typeof body.detail==="string"&&response.status===422?body.detail:"Activity service unavailable or request invalid ("+response.status+").")}const data=await response.json(),r=data.recommendations;$("status").textContent=(r.mode==="mock"?"Demo records — not real venues. ":"")+r.count+" candidates for "+r.visit_date+". Total family budget not yet validated.";$("warnings").replaceChildren();addText($("warnings"),"strong","Before planning your visit");const ul=document.createElement("ul");for(const w of [...data.warnings,...r.warnings])addText(ul,"li",w);$("warnings").append(ul);$("warnings").hidden=false;for(const x of r.recommendations){const card=document.createElement("article");card.className="card";addText(card,"h3",x.name);addText(card,"p",x.address);addText(card,"p",x.drive_minutes==null?"Drive time unknown":Math.round(x.drive_minutes)+" min estimated from origin");addText(card,"p",x.weather_summary||"Forecast unavailable");addText(card,"p",x.visit_day_hours?"Published hours: "+x.visit_day_hours:"Visit-day hours unknown");if(x.hours_date_notice)addText(card,"p",x.hours_date_notice);addText(card,"p","Family admission and total outing cost not verified.");addText(card,"p",x.reason);addText(card,"p",x.parent_tip);addLink(card,"Official source",x.official_source_url||x.website_url);addLink(card,"Hours source",x.hours_source_url);addLink(card,"Map",x.google_maps_url);$("cards").append(card)}}catch(err){$("status").textContent=err.message||"Unable to load activities. Please try again."}finally{$("submit").disabled=false}});
+
+/* Fit the whole foreground below the planner even when More options expands.
+   With cover + bottom alignment, the first passenger's head is 36% of
+   the rendered artwork height above the bottom edge. */
+function reserveCanoeSpace(){
+  const hero=document.querySelector(".hero"), planner=$("planner"), space=document.querySelector(".scenic-space");
+  const width=hero.clientWidth;
+  if(!width)return;
+  const artRatio=1648/928;
+  const top=planner.getBoundingClientRect().bottom-hero.getBoundingClientRect().top;
+  const gap=24;
+  // cover scales by max(width/artWidth,height/artHeight). Solve both cases.
+  const needed=Math.max((width/artRatio)*0.37+gap,(0.37*top+gap)/0.63);
+  space.style.minHeight=Math.ceil(needed)+"px";
+}
+if("ResizeObserver" in window){const observer=new ResizeObserver(reserveCanoeSpace);observer.observe($("planner"));observer.observe(document.querySelector(".hero h1"))}
+window.addEventListener("resize",reserveCanoeSpace);window.addEventListener("load",reserveCanoeSpace);reserveCanoeSpace();
 </script>
 </body></html>
