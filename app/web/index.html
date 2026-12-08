@@ -81,22 +81,20 @@ details summary{cursor:pointer;text-align:center;font-size:15px;color:#123c60;fo
 @media(max-width:1050px){.hero .planner{width:min(100%,960px);padding:26px}.planner .fields{gap:12px}.planner .field{font-size:16px}.planner .field input,.planner .field select{font-size:17px;padding:10px}}
 @media(max-width:700px){.hero .planner{padding:18px;max-width:100%}.planner h2{font-size:25px}.planner .field{font-size:15px}.planner textarea{font-size:16px;min-height:100px;padding:12px}.planner .fields{gap:12px}.planner .field input,.planner .field select{font-size:16px;min-height:48px;padding:8px}.planner .hint{font-size:13px}.planner details summary{font-size:15px}.planner .cta{font-size:18px;min-height:50px;padding:12px 22px;max-width:100%}}
 
-/* Fit the complete artwork into the first desktop viewport, without cropping.
-   The foreground image keeps its original aspect ratio. Soft scenic side fill
-   handles unusually wide screens without stretching the illustration. */
+/* One uninterrupted background: no blurred duplicate, inset image or seams.
+   Fit both image dimensions on desktop; modest aspect-ratio adjustment is
+   intentional to retain the entire canoe and fill the viewport. */
 .hero{min-height:0}
 .hero .scenic-space{min-height:0;flex:1 0 0}
-.hero .scenery{background:none;overflow:hidden}
-.hero .scenery::before{content:"";position:absolute;inset:-24px;background:linear-gradient(#87ceeb55,#87ceeb11),url('/assets/hero-landscape.webp') center/cover no-repeat;filter:blur(22px);opacity:.85}
-.hero .scenery::after{content:"";position:absolute;inset:0;background:url('/assets/hero-landscape.webp') center bottom/var(--art-width,100%) auto no-repeat}
+.hero .scenery{background:url('/assets/hero-landscape.webp') center bottom/100% 100% no-repeat;overflow:hidden}
 @media(min-width:1051px){
-  .hero{min-height:var(--hero-height,calc(100svh - 68px))}
+  .hero{min-height:var(--hero-height,calc(100svh - 68px));padding-top:4px}
   .hero .planner{flex:none;margin:0 auto}
-  .hero h1{flex:none}
+  .hero h1{flex:none;margin-bottom:4px;line-height:.96}
 }
 @media(max-width:1050px){
-  .hero .scenery::after{background-size:100% auto}
-  .hero .scenic-space{min-height:clamp(180px,56.4vw,590px);flex:none}
+  .hero .scenery{background-size:cover;background-position:65% bottom}
+  .hero .scenic-space{min-height:clamp(240px,56.4vw,590px);flex:none}
 }
 </style>
 </head>
@@ -158,25 +156,20 @@ function addText(parent,tag,value){const e=document.createElement(tag);e.textCon
 function addLink(parent,label,url){if(!url)return;try{const u=new URL(url);if(!["https:","http:"].includes(u.protocol))return;const a=document.createElement("a");a.href=u.href;a.target="_blank";a.rel="noopener noreferrer";a.textContent=label;parent.append(a)}catch{}}
 $("planner").addEventListener("submit",async e=>{e.preventDefault();$("submit").disabled=true;$("results").hidden=false;$("cards").replaceChildren();$("warnings").hidden=true;$("status").textContent="Looking for family activities…";$("results").scrollIntoView({block:"start"});try{const payload={prompt:$("prompt").value,adults:Number($("adults").value),child_ages_months:[...$("ages").querySelectorAll("input")].map(e=>Number(e.value)),visit_date:$("date").value,max_drive_minutes:Number($("drive").value),budget_cad:Number($("budget").value),postal_code:$("postal").value.trim()||null,interests:interests()};const response=await fetch("/api/v1/family-preview",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});if(!response.ok){const body=await response.json().catch(()=>({}));throw new Error(typeof body.detail==="string"&&response.status===422?body.detail:"Activity service unavailable or request invalid ("+response.status+").")}const data=await response.json(),r=data.recommendations;$("status").textContent=(r.mode==="mock"?"Demo records — not real venues. ":"")+r.count+" candidates for "+r.visit_date+". Total family budget not yet validated.";$("warnings").replaceChildren();addText($("warnings"),"strong","Before planning your visit");const ul=document.createElement("ul");for(const w of [...data.warnings,...r.warnings])addText(ul,"li",w);$("warnings").append(ul);$("warnings").hidden=false;for(const x of r.recommendations){const card=document.createElement("article");card.className="card";addText(card,"h3",x.name);addText(card,"p",x.address);addText(card,"p",x.drive_minutes==null?"Drive time unknown":Math.round(x.drive_minutes)+" min estimated from origin");addText(card,"p",x.weather_summary||"Forecast unavailable");addText(card,"p",x.visit_day_hours?"Published hours: "+x.visit_day_hours:"Visit-day hours unknown");if(x.hours_date_notice)addText(card,"p",x.hours_date_notice);addText(card,"p","Family admission and total outing cost not verified.");addText(card,"p",x.reason);addText(card,"p",x.parent_tip);addLink(card,"Official source",x.official_source_url||x.website_url);addLink(card,"Hours source",x.hours_source_url);addLink(card,"Map",x.google_maps_url);$("cards").append(card)}}catch(err){$("status").textContent=err.message||"Unable to load activities. Please try again."}finally{$("submit").disabled=false}});
 
-/* Keep the complete image and canoe within the available first-screen height.
-   Only expanded options or very short screens may grow beyond the viewport. */
+/* Keep the full, single artwork visible. On short screens or expanded forms,
+   allow extra height rather than obscure the canoe or clip form controls. */
 function fitHeroArtwork(){
   const hero=document.querySelector(".hero"), planner=$("planner"), header=document.querySelector("header");
   if(!hero.clientWidth)return;
   if(!window.matchMedia("(min-width:1051px)").matches){
     hero.style.removeProperty("--hero-height");
-    hero.style.removeProperty("--art-width");
     return;
   }
   const viewport=window.visualViewport?window.visualViewport.height:window.innerHeight;
-  const available=Math.max(0,viewport-header.getBoundingClientRect().height);
+  const available=Math.floor(viewport-header.getBoundingClientRect().height);
   const plannerBottom=planner.getBoundingClientRect().bottom-hero.getBoundingClientRect().top;
-  const ratio=1648/928;
-  // Preserve readable form dimensions, rather than forcing content to clip.
-  const height=Math.max(available,plannerBottom+160);
-  const artHeight=Math.min(height,hero.clientWidth/ratio,Math.max(1,(height-plannerBottom-16)/0.37));
-  hero.style.setProperty("--hero-height",Math.ceil(height)+"px");
-  hero.style.setProperty("--art-width",Math.floor(artHeight*ratio)+"px");
+  const height=Math.max(available,Math.ceil((plannerBottom+12)/0.64));
+  hero.style.setProperty("--hero-height",height+"px");
 }
 if("ResizeObserver" in window){const observer=new ResizeObserver(fitHeroArtwork);observer.observe($("planner"));observer.observe(document.querySelector(".hero h1"));observer.observe(document.querySelector("header"))}
 window.addEventListener("resize",fitHeroArtwork);
