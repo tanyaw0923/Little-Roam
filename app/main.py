@@ -74,6 +74,13 @@ def homepage():
 def homepage_art():
     return FileResponse(_ROOT / "design" / "homepage-reference.webp", media_type="image/webp")
 
+@app.get("/assets/hero-landscape.webp", include_in_schema=False)
+def hero_landscape():
+    artwork = _ROOT / "design" / "hero-landscape.webp"
+    if not artwork.is_file():
+        raise HTTPException(status_code=404, detail="Standalone hero artwork has not been installed.")
+    return FileResponse(artwork, media_type="image/webp")
+
 @app.post("/api/v1/family-preview")
 async def family_preview(payload: FamilyPreviewRequest):
     try:
