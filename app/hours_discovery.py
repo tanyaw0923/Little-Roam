@@ -227,7 +227,7 @@ def candidate_hours_urls(row):
     name = str(row.get("name") or "").strip()
     if (row.get("source_id") == "calgary_recreation_facilities"
             and re.fullmatch(r"[A-Za-z0-9 '\\-]+ Arena", name, flags=re.I)):
-        stem = re.sub(r"[^a-z0-9]+", "-", re.sub(r"\\s+Arena$", "", name, flags=re.I).lower()).strip("-")
+        stem = re.sub(r"[^a-z0-9]+", "-", re.sub(r"\s+Arena$", "", name, flags=re.I).lower()).strip("-")
         if stem:
             derived.append("https://www.calgary.ca/rec-locations/arenas/" + stem + "-hours.html")
     # Prefer a known venue-specific hours page, not generic open-data websites.
