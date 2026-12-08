@@ -66,6 +66,20 @@ details summary{cursor:pointer;text-align:center;font-size:15px;color:#123c60;fo
 #explore .hint{font-size:14px;line-height:1.5;margin-top:20px}
 @media(max-width:1050px){#explore .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}#explore .tile{min-height:130px;gap:15px;padding:16px}#explore .tile[aria-pressed=true]{padding:15px}#explore .tile-art{flex-basis:78px;height:78px}#explore .tile-art svg{width:66px;height:66px}}
 @media(max-width:640px){#explore .tiles{grid-template-columns:1fr;gap:12px}#explore .tile{min-height:108px;padding:14px;gap:14px}#explore .tile[aria-pressed=true]{padding:13px}#explore .tile-copy{font-size:20px}#explore .tile-copy small{font-size:15px}#explore .tile-art{flex-basis:70px;height:70px}#explore .tile-art svg{width:60px;height:60px}#explore>p:not(.eyebrow):not(.hint){font-size:17px}.directory-actions{gap:10px}}
+
+/* Larger central planner for desktop; preserve the mobile layout and scenery. */
+.hero .planner{width:min(100%,1320px);max-width:1320px;padding:clamp(24px,3vw,44px)}
+.planner h2{font-size:clamp(28px,2.8vw,42px);line-height:1.2;margin-bottom:10px}
+.planner .field{font-size:18px;gap:8px}
+.planner textarea{font-size:20px;line-height:1.5;min-height:112px;padding:16px 18px}
+.planner .fields{gap:20px;margin:22px 0}
+.planner .field input,.planner .field select{font-size:19px;min-height:56px;padding:12px}
+.planner .hint{font-size:15px;line-height:1.5}
+.planner details summary{font-size:18px;padding:12px}
+.planner .cta{font-size:24px;min-height:60px;padding:16px 44px}
+@media(min-width:1051px){.hero .planner{margin:0 auto}.scenic-space{min-height:clamp(280px,25vw,420px)}}
+@media(max-width:1050px){.hero .planner{width:min(100%,960px);padding:26px}.planner .fields{gap:12px}.planner .field{font-size:16px}.planner .field input,.planner .field select{font-size:17px;padding:10px}}
+@media(max-width:700px){.hero .planner{padding:18px;max-width:100%}.planner h2{font-size:25px}.planner .field{font-size:15px}.planner textarea{font-size:16px;min-height:100px;padding:12px}.planner .fields{gap:12px}.planner .field input,.planner .field select{font-size:16px;min-height:48px;padding:8px}.planner .hint{font-size:13px}.planner details summary{font-size:15px}.planner .cta{font-size:18px;min-height:50px;padding:12px 22px;max-width:100%}}
 </style>
 </head>
 <body>
