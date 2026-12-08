@@ -1,26 +1,27 @@
-# Approved homepage visual reference — December 8, 2026
+# Final approved homepage — December 8, 2026
 
-The owner selected the exact uploaded homepage mockup as the preferred visual reference. This supersedes earlier simplified SVG homepage concepts.
+The owner explicitly selected the latest 1672 × 941 mockup as the source of truth for the front page. Supersedes all earlier homepage mockups and simplified SVG designs.
 
-## Reference artwork
-Expected file: `homepage-reference.webp` (1536 × 1024, 388410 bytes).
-SHA-256: `8e5484112f0a648c34c3659bc966a6945957c42b6d289d9754f87a09a76c2e0d`.
-The binary image has not been committed yet; upload the original WebP into this directory.
+## Reference asset
+Save the new original WebP as `design/homepage-final.webp`.
+Expected dimensions: 1672 × 941; 356840 bytes.
+SHA-256: bbe5760d23dd2a4ebe9fa3496d4a6db7783e9692669012110c17b49e032f7e3e
+The existing homepage-reference.webp is the OLD version; do not mistake it for the final mockup. The final binary still needs uploading.
 
-## Visual direction
-Full-bleed painterly Banff-inspired Canadian Rockies scene, sky-blue sky, white clouds, snow-striped mountain peaks, turquoise lake, evergreen forests, rocky shore and colourful wildflowers. Red canoe in lower right contains two cartoon adults, an infant, a toddler and a golden retriever, with a white maple leaf on the canoe. Use inclusive fictional character illustrations and diverse families across the site; no identifiable real-person photography.
+## Visual requirements
+- Continuous detailed painterly Banff-inspired landscape: blue sky, snow-striped Rockies, turquoise lake, pines, rocks and wildflowers. No geometric mountain substitute or abrupt collage seam.
+- Family with two adults, two small children and golden retriever in a plain red canoe, lower right; show their entire heads and canoe. No maple leaf on canoe. Inclusive fictional illustrations; diverse families across site.
+- Light sky-blue top navigation with maple-leaf logo and Little Roam. wordmark; Explore, This Weekend, highlighted pale-yellow AI Trip Planner, Calgary AB location control.
+- Exact headline: **Little adventurers. Big memories.** Bold brush-script typography, navy first line and red second line, yellow accent strokes and underline. No Canadian slogan ribbon.
+- Large central rounded translucent white planner card, dark navy heading, yellow sparkle icon.
+- Heading: Plan your family adventure.
+- Prompt placeholder follows the approved Canmore day-trip example; do not claim full itineraries are implemented until validated.
+- Five visible filters: Adults, Kids, Date, Max drive, Budget (CAD). Date must be dynamic, not hardcoded to screenshot.
+- Expandable More options (child ages, postal code, interests); collect and validate exact child ages, reveal missing required fields on submission.
+- Red pill-shaped Find family activities button until full itinerary generation is available.
+- Keep current API functional, mobile-responsive layout, accessible HTML controls and reduced motion.
 
-Header: maple-leaf logo with lowercase **little roam.**, Explore, This Weekend, AI Trip Planner, Calgary AB location selector, Sign in.
-Headline: **Little adventures. Big memories.** Navy first line, maple-red second line.
-The selected screenshot includes the ribbon “Proudly Canadian. Made for little explorers.” Preserve the screenshot as reference; omit that ribbon from implementation per the earlier explicit removal request unless the owner decides otherwise.
+## Implementation
+Separate clean scenic artwork (without baked-in text, controls or navigation) from real UI. Do not render this flattened screenshot as the actual website or substitute a simplified mountain graphic. Match composition and typography as closely as possible. Future language selector beside location, per MULTILINGUAL_ROADMAP.md.
 
-Central rounded cream planner card:
-- Plan your family adventure
-- Natural-language prompt with sample request for a Saturday outing with children aged 8 months and 2 years within an hour of Calgary and under $100.
-- Filters: number of adults, number of kids, date, maximum driving time, budget in CAD.
-- Red CTA: Plan our adventure.
-- Implementation should also collect exact child ages (months for infants), and optionally pets, for reliable recommendations.
-
-Use responsive real HTML controls over a separate background asset, not a flattened screenshot as the live interface. Retain readable contrast, keyboard accessibility, reduced-motion support, and inclusive character design. Verify artwork rights before commercial use.
-
-This is a design reference only, not a deployed frontend.
+This commit records the approved design only; it does not change the running frontend or deploy anything. Preserve main branch and existing API.
