@@ -2,27 +2,41 @@
 <html lang="en-CA">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Little Roam | Little adventures. Big memories.</title>
+<title>Little Roam | Little adventurers. Big memories.</title>
 <style>
 :root{--ink:#123c60;--red:#b93636;--sky:#87ceeb;--cream:#fffcf5;--muted:#456376}*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,sans-serif;color:var(--ink);background:#eaf7ff}button,input,select,textarea{font:inherit}a{color:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #245e80;outline-offset:3px}header{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:18px clamp(16px,4vw,64px);background:#c3ecff}header a{text-decoration:none;font-weight:700}.brand{font-size:clamp(22px,3vw,35px);font-weight:900;letter-spacing:-1.5px}.leaf{color:#c52e2e}nav{display:flex;gap:24px;align-items:center}.location{background:var(--cream);padding:9px 16px;border-radius:40px;font-weight:700}.hero{position:relative;isolation:isolate;overflow:hidden;text-align:center;background:linear-gradient(#87ceeb,#bde8fb 65%,#32aecb);padding:28px 18px 0}.mountains{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}.cloud{animation:drift 18s ease-in-out infinite alternate}@keyframes drift{from{transform:translateX(-18px)}to{transform:translateX(35px)}}h1{font-size:clamp(38px,6vw,78px);letter-spacing:-.055em;line-height:1.02;margin:12px 0 28px;font-weight:900}h1 span{display:block;color:#be302d}.planner{position:relative;max-width:880px;margin:auto;text-align:left;background:var(--cream);border:1px solid white;border-radius:28px;padding:clamp(18px,3vw,30px);box-shadow:0 14px 50px #103b6026}.planner h2{margin:0 0 12px;font-size:clamp(22px,3vw,30px);letter-spacing:-.035em}.planner textarea{width:100%;min-height:90px;border:1px solid #a9bfc9;border-radius:14px;padding:12px;background:#fff;color:var(--ink);resize:vertical}.fields{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:16px 0}.field{display:flex;flex-direction:column;gap:5px;min-width:0;font-weight:650;font-size:13px}.field input,.field select{width:100%;padding:10px 8px;border:1px solid #a9bfc9;border-radius:10px;background:white;color:var(--ink);min-height:44px}.ages{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}.extra{display:grid;grid-template-columns:1fr 2fr;gap:12px;margin-top:12px}.hint{color:var(--muted);font-size:12px;margin:8px 0}.cta{display:block;margin:20px auto 0;border:0;border-radius:40px;background:var(--red);color:white;font-size:18px;font-weight:800;padding:14px 30px;min-height:48px}.cta:disabled{opacity:.65;cursor:wait}.lake{display:block;position:relative;width:calc(100% + 36px);margin:10px -18px 0;line-height:0;overflow:hidden}.lake svg{display:block;width:100%;height:auto;max-height:340px}.section{max-width:1100px;margin:auto;padding:32px 20px}.section h2{font-size:28px;margin:0 0 12px}.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.tile{border:1px solid #b9d3df;background:white;border-radius:18px;min-height:88px;padding:16px;text-align:left;color:var(--ink);font-weight:750}.tile span{display:block;font-size:25px}.tile[aria-pressed=true]{border:2px solid #246a86;background:#d5f0ff}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:15px}.card{border:1px solid #c9dbe5;border-radius:18px;background:white;padding:18px}.card h3{margin:0 0 6px}.card p{margin:8px 0;font-size:14px}.card a{display:inline-block;margin:5px 12px 0 0;color:#174b72}.notice{border-left:4px solid #c28a30;background:#fff7e4;padding:12px 16px;border-radius:8px;font-size:14px}.notice ul{margin:5px 0;padding-left:20px}footer{text-align:center;background:#123c60;color:white;padding:20px;font-size:13px}@media(max-width:700px){header{flex-wrap:wrap;gap:8px}nav{order:3;width:100%;justify-content:center;gap:18px;font-size:13px}.location{font-size:12px}.fields{grid-template-columns:repeat(2,minmax(0,1fr))}.extra{grid-template-columns:1fr}.tiles{grid-template-columns:repeat(2,1fr)}.lake svg{min-height:130px}.hero{padding-top:12px}}@media(prefers-reduced-motion:reduce){.cloud{animation:none}html{scroll-behavior:auto}}
+
+/* Final approved visual direction; artwork is separate from interactive UI. */
+header{background:#d5effb;padding:14px clamp(20px,5vw,88px);min-height:68px}
+.brand{font-size:clamp(23px,2.5vw,36px);letter-spacing:-1px}
+nav{gap:clamp(14px,3vw,42px);font-size:clamp(14px,1.25vw,19px)}
+.nav-planner{background:#fff3d1;padding:10px 18px;border-radius:40px}
+.location{border:1px solid #aacde2;background:white}
+.hero{background:#87ceeb;padding:22px 20px 0;min-height:calc(100svh - 68px);display:flex;flex-direction:column;align-items:center}
+.scenery{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#9de0fa55,transparent 35%),url('/assets/hero-landscape.webp') center bottom/cover no-repeat}
+h1{font-family:"Brush Script MT","Segoe Script","Comic Sans MS",cursive;font-style:italic;font-weight:800;font-size:clamp(42px,5.6vw,88px);letter-spacing:-.035em;line-height:1.02;margin:0 0 30px;text-shadow:0 1px 8px #eaf7ff80}
+h1 span{color:#c51d26;position:relative;width:max-content;max-width:100%;margin:auto}
+h1 span:after{content:"";display:block;width:48%;height:7px;background:#f8c51e;border-radius:50%;margin:8px auto 0;transform:rotate(-2deg)}
+.planner{width:min(100%,890px);background:rgba(255,255,255,.96);border-radius:30px;padding:clamp(20px,2.5vw,36px);box-shadow:0 12px 44px #0c355d29}
+.planner h2{font-size:clamp(23px,2.3vw,34px);margin-bottom:4px}
+.sparkle{color:#d18a00}.planner textarea{margin-top:10px;min-height:76px;background:#f8fbfe;font-size:16px}
+.fields{gap:16px;margin:18px 0}.field{font-size:14px}.field input,.field select{font-size:16px;min-height:46px}
+details summary{cursor:pointer;text-align:center;font-size:15px;color:#123c60;font-weight:700;padding:8px}details[open] summary{margin-bottom:12px}
+.cta{background:#cf1428;box-shadow:0 7px 16px #c7152633;font-size:20px;padding:14px 38px;margin-top:14px}
+.scenic-space{min-height:clamp(250px,28vw,420px);width:100%;flex:1}
+@media(max-width:700px){header{padding:12px 16px}nav{gap:10px;font-size:13px}.nav-planner{padding:7px 10px}.hero{padding:20px 12px 0}.planner{padding:18px;border-radius:22px}h1{font-size:clamp(34px,8vw,56px);margin-bottom:22px}.fields{gap:10px}.scenery{background-size:auto 100%;background-position:65% bottom}.scenic-space{min-height:240px}.cta{font-size:17px;padding:13px 22px}}
 </style>
 </head>
 <body>
-<header><a class="brand" href="/"><span class="leaf" aria-hidden="true">🍁</span> little roam.</a><nav aria-label="Main"><a href="#explore">Explore</a><a href="#planner" id="weekend">This weekend</a><a href="#planner">✦ AI Trip Planner</a></nav><span class="location">Calgary, AB</span></header>
+<header><a class="brand" href="/"><span class="leaf" aria-hidden="true">🍁</span> Little Roam.</a><nav aria-label="Main"><a href="#explore">Explore</a><a href="#planner" id="weekend">This Weekend</a><a class="nav-planner" href="#planner">✦ AI Trip Planner</a></nav><span class="location">Calgary, AB</span></header>
 <main>
 <section class="hero">
-<svg class="mountains" viewBox="0 0 1400 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-<g class="cloud" fill="#fffdf3" opacity=".94"><ellipse cx="110" cy="50" rx="110" ry="20"/><ellipse cx="95" cy="35" rx="50" ry="32"/><ellipse cx="150" cy="39" rx="50" ry="24"/><ellipse cx="1220" cy="100" rx="145" ry="26"/><ellipse cx="1200" cy="78" rx="65" ry="40"/></g>
-<path d="M0 470 180 150 300 330 450 90 660 390 850 160 1020 340 1220 120 1400 410V700H0Z" fill="#648eaf"/>
-<path d="M125 245 180 150 239 248 185 218 164 237Z M378 214 450 90 550 230 459 183 438 215 420 175Z M785 254 850 160 916 235 855 220 832 240Z M1154 215 1220 120 1283 222 1220 199 1200 219Z" fill="#fff8ea"/>
-<path d="M0 470Q200 390 400 495T800 470T1400 430V700H0Z" fill="#397d70"/>
-<path d="M0 550Q330 510 700 560T1400 530V700H0Z" fill="#47b6cc"/>
-</svg>
-<h1>Little adventures.<span>Big memories.</span></h1>
+<div class="scenery" aria-hidden="true"></div>
+<h1>Little adventurers.<span>Big memories.</span></h1>
 <form class="planner" id="planner">
-<h2>✦ Plan your family adventure</h2>
-<label class="field" for="prompt">Tell us what you have in mind</label>
-<textarea id="prompt" maxlength="2000" placeholder="Help me plan a Saturday with my two kids, 8 months and 2 years old, within one hour of Calgary, under $100."></textarea>
+<h2><span class="sparkle" aria-hidden="true">✦</span> Plan your family adventure</h2>
+<label class="field" for="prompt">Tell us what you have in mind. Explore family-friendly activities with our preview.</label>
+<textarea id="prompt" maxlength="2000" placeholder="e.g. Plan a Saturday trip to Canmore with my 8-month-old baby. We want a short hike, a good coffee shop, lunch and an indoor backup activity in case it snows. Our budget is $100."></textarea>
 <p class="hint">Preview: the filters below drive activity discovery. Natural-language interpretation and complete itineraries are not available yet.</p>
 <div class="fields">
 <label class="field">Adults<input id="adults" type="number" min="1" max="12" value="2" required></label>
@@ -31,12 +45,12 @@
 <label class="field">Max drive<select id="drive"><option value="30">30 min</option><option value="60" selected>1 hour</option><option value="120">2 hours</option></select></label>
 <label class="field">Budget (CAD)<input id="budget" type="number" min="0" max="10000" step=".01" value="100" required></label>
 </div>
-<div class="ages" id="ages"></div><p class="hint">Use months for each child: 8 months = 8; 2 years = 24.</p>
+<details id="more"><summary>☷ More options (child ages, postal code, interests)</summary><div class="ages" id="ages"></div><p class="hint">Use months for each child: 8 months = 8; 2 years = 24.</p>
 <div class="extra"><label class="field">Alberta postal code (optional)<input id="postal" maxlength="8" placeholder="e.g. T2P 1J9" autocomplete="postal-code"></label><label class="field">Interests (optional)<input id="interests" placeholder="nature, swimming, library" maxlength="200"></label></div>
-<button class="cta" type="submit" id="submit">✦ Find family activities →</button>
+</details><button class="cta" type="submit" id="submit">✦ Find family activities →</button>
 <p class="hint" style="text-align:center">Calgary-first preview · Candidate activities, not a confirmed day plan</p>
 </form>
-<div class="lake" aria-hidden="true"><svg viewBox="0 688 1536 336" preserveAspectRatio="xMidYMid slice"><image href="/assets/homepage-reference.webp" width="1536" height="1024"/></svg></div>
+<div class="scenic-space" aria-hidden="true"></div>
 </section>
 <section class="section" id="results" hidden><h2>Your family activity candidates</h2><p id="status" role="status" aria-live="polite"></p><div id="warnings" class="notice" hidden></div><div class="cards" id="cards"></div></section>
 <section class="section" id="explore"><h2>Little ways to explore</h2><p>Choose an interest to add it to your search.</p><div class="tiles" id="tiles"></div></section>
@@ -51,7 +65,7 @@ const saturday=()=>{const weekday=new Intl.DateTimeFormat("en-US",{timeZone:zone
 $("date").min=ymd(today);$("date").max=ymd(new Date(Date.now()+15*86400000));$("date").value=saturday();
 $("weekend").addEventListener("click",()=>{$("date").value=saturday()});
 for(let i=1;i<=8;i++){$("kids").add(new Option(i,i,i===2,i===2))}
-function ageFields(){const old=[...$("ages").querySelectorAll("input")].map(e=>e.value);$("ages").replaceChildren();for(let i=0;i<Number($("kids").value);i++){const label=document.createElement("label");label.className="field";label.textContent="Child "+(i+1)+" age (months)";const input=document.createElement("input");input.type="number";input.min="0";input.max="215";input.required=true;input.value=old[i]??[8,24][i]??"";label.append(input);$("ages").append(label)}}ageFields();$("kids").addEventListener("change",ageFields);
+function ageFields(){const old=[...$("ages").querySelectorAll("input")].map(e=>e.value);$("ages").replaceChildren();for(let i=0;i<Number($("kids").value);i++){const label=document.createElement("label");label.className="field";label.textContent="Child "+(i+1)+" age (months)";const input=document.createElement("input");input.type="number";input.min="0";input.max="215";input.required=true;input.value=old[i]??"";label.append(input);$("ages").append(label)}}ageFields();$("kids").addEventListener("change",()=>{ageFields();$("more").open=true});$("planner").addEventListener("invalid",e=>{if($("more").contains(e.target))$("more").open=true},true);
 const categories=[["🌳","Playgrounds","playground"],["⛰","Little hikes","nature"],["🧸","Indoor play","indoor"],["💧","Water fun","swimming"],["☕","Cafés & food","cafe"],["📚","Little readers","library"]];
 const interests=()=>[...new Set($("interests").value.split(",").map(x=>x.trim()).filter(Boolean))].slice(0,12);
 function syncTiles(){document.querySelectorAll(".tile").forEach(b=>b.setAttribute("aria-pressed",String(interests().includes(b.dataset.interest))))}
