@@ -33,10 +33,20 @@ def test_homepage():
     with TestClient(app) as client:
         r = client.get("/")
         assert r.status_code == 200
-        assert "Little adventures." in r.text
+        assert "Little adventurers." in r.text
         assert "/api/v1/family-preview" in r.text
         assert client.get("/assets/homepage-reference.webp").status_code == 200
 
 def test_preview_validation():
     with TestClient(app) as client:
         assert client.post("/api/v1/family-preview", json={}).status_code == 422
+
+
+def test_hero_landscape_route():
+    from pathlib import Path
+    asset = Path(__file__).resolve().parents[1] / "design" / "hero-landscape.webp"
+    with TestClient(app) as client:
+        response = client.get("/assets/hero-landscape.webp")
+        assert response.status_code == (200 if asset.is_file() else 404)
+        if asset.is_file():
+            assert response.headers["content-type"].startswith("image/webp")
